@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View detailed account information and AI agent specifications">
+    <meta name="author" content="Clara Answers">
+    <title>{{ account.company_name }} - Clara Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.15), 
+                        0 1px 0 rgba(6, 182, 212, 0.1) inset;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        header p {
+            font-size: 14px;
+            opacity: 0.85;
+            letter-spacing: 0.3px;
+        }
+        
+        .back-link {
+            color: #06b6d4;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+            transform: translateX(-4px);
+            color: #14b8a6;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(45, 55, 72, 0.4);
+            padding-bottom: 0;
+        }
+        
+        .tab {
+            padding: 16px 32px;
+            background: rgba(26, 31, 46, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            color: #94a3b8;
+            border-radius: 12px 12px 0 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            border-bottom: none;
+            position: relative;
+        }
+        
+        .tab:hover {
+            background: rgba(26, 31, 46, 0.7);
+            color: #cbd5e1;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: #0a0e1a;
+            box-shadow: 0 -4px 16px rgba(6, 182, 212, 0.4),
+                        0 0 0 1px rgba(6, 182, 212, 0.2) inset;
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .version-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+        
+        .version-panel {
+            background: rgba(26, 31, 46, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(6, 182, 212, 0.1) inset;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            transition: all 0.4s;
+        }
+        
+        .version-panel:hover {
+            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.2),
+                        0 0 0 1px rgba(6, 182, 212, 0.2) inset;
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        
+        .version-panel h3 {
+            color: #06b6d4;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(6, 182, 212, 0.2);
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+        
+        .json-viewer {
+            background: rgba(15, 20, 25, 0.8);
+            color: #e2e8f0;
+            padding: 24px;
+ border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
+        }
+        
+        .prompt-viewer {
+            background: rgba(15, 20, 25, 0.8);
+            padding: 28px;
+            border-radius: 12px;
+            border-left: 4px solid #06b6d4;
+            white-space: pre-wrap;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #e2e8f0;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.1);
+        }
+        
+        .changes-list {
+            list-style: none;
+        }
+        
+        .change-item {
+            background: rgba(26, 31, 46, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            border-left: 4px solid #06b6d4;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            border-left: 4px solid #06b6d4;
+            transition: all 0.3s;
+        }
+        
+        .change-item:hover {
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        
+        .change-item h4 {
+            color: #06b6d4;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .change-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .added { background: rgba(6, 182, 212, 0.2); color: #06b6d4; border: 1px solid #06b6d4; box-shadow: 0 2px 8px rgba(6, 182, 212, 0.15); }
+        .modified { background: rgba(20, 184, 166, 0.2); color: #14b8a6; border: 1px solid #14b8a6; box-shadow: 0 2px 8px rgba(20, 184, 166, 0.15); }
+        .expanded { background: rgba(52, 211, 153, 0.2); color: #34d399; border: 1px solid #34d399; box-shadow: 0 2px 8px rgba(52, 211, 153, 0.15); }
+        
+        .value-box {
+            background: rgba(15, 20, 25, 0.6);
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid rgba(30, 41, 59, 0.6);
+        }
+        
+        .value-label {
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background: rgba(26, 31, 46, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(6, 182, 212, 0.1) inset;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+            border-top: 3px solid #06b6d4;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3),
+                        0 0 0 1px rgba(6, 182, 212, 0.2) inset;
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        
+        .info-card h4 {
+            color: #94a3b8;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .info-card .value {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .unknowns {
+            background: rgba(251, 146, 60, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fb923c;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            border-left: 4px solid #fb923c;
+            box-shadow: 0 4px 16px rgba(251, 146, 60, 0.1);
+        }
+        
+        .unknowns h4 {
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .unknowns ul {
+            margin-left: 20px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: #0a0e1a;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 6px 6px 6px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3),
+                        0 0 0 1px rgba(20, 184, 166, 0.2) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .download-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.5),
+                        0 0 0 1px rgba(20, 184, 166, 0.3) inset,
+                        0 0 40px rgba(20, 184, 166, 0.2);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(6, 182, 212, 0.2);
+            background: rgba(26, 31, 46, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        footer p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        footer a {
+            color: #06b6d4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #14b8a6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <h1>{{ account.company_name or 'Account Details' }}</h1>
+            <p>Account ID: {{ account.account_id }}</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview')">Overview</button>
+            <button class="tab" onclick="switchTab('memo')">Account Memo</button>
+            <button class="tab" onclick="switchTab('agent')">Agent Spec</button>
+            {% if v2 and v2.changes %}
+            <button class="tab" onclick="switchTab('changes')">Changes (v1→v2)</button>
+            {% endif %}
+        </div>
+        
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Versions</h4>
+                    <div class="value">{{ account.versions|length }}</div>
+                </div>
+                <div class="info-card">
+                    <h4>Status</h4>
+                    <div class="value">
+                        {% if account.versions|length == 2 %}
+                        ✅ Complete
+                        {% else %}
+                        ⏳ Awaiting Onboarding
+                        {% endif %}
+                    </div>
+                </div>
+                {% if v1 and v1.memo.questions_or_unknowns %}
+                <div class="info-card">
+                    <h4>Unknowns (v1)</h4>
+                    <div class="value">{{ v1.memo.questions_or_unknowns|length }}</div>
+                </div>
+                {% endif %}
+                {% if v2 and v2.changes %}
+                <div class="info-card">
+                    <h4>Changes in v2</h4>
+                    <div class="value">{{ v2.changes.changed_fields|length }}</div>
+                </div>
+                {% endif %}
+            </div>
+            
+            {% if v1 %}
+            <div class="version-panel">
+                <h3>📊 Version 1 (Demo Call)</h3>
+                <p><strong>Type:</strong> {{ v1.memo.transcript_type or 'demo' }}</p>
+                <p><strong>Extracted:</strong> {{ v1.memo.extracted_at }}</p>
+                
+                {% if v1.memo.questions_or_unknowns and v1.memo.questions_or_unknowns|length > 0 %}
+                <div class="unknowns">
+                    <h4>⚠️ Unknowns / Questions</h4>
+                    <ul>
+                        {% for unknown in v1.memo.questions_or_unknowns %}
+                        <li>{{ unknown }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <p><strong>Downloads:</strong></p>
+                <a href="/download/{{ account.account_id }}/v1/account_memo.json" class="download-btn">📄 Memo JSON</a>
+                <a href="/download/{{ account.account_id }}/v1/agent_spec.json" class="download-btn">🤖 Agent Spec JSON</a>
+                <a href="/download/{{ account.account_id }}/v1/transcript.txt" class="download-btn">📝 Transcript</a>
+            </div>
+            {% endif %}
+            
+            {% if v2 %}
+            <div class="version-panel" style="margin-top: 20px;">
+                <h3>✅ Version 2 (Onboarding Call)</h3>
+                <p><strong>Type:</strong> {{ v2.memo.transcript_type or 'onboarding' }}</p>
+                <p><strong>Extracted:</strong> {{ v2.memo.extracted_at }}</p>
+                
+                {% if v2.changes %}
+                <p><strong>Changes:</strong> {{ v2.changes.changed_fields|length }} fields updated</p>
+                <p style="margin-top: 10px;">{{ v2.changes.summary }}</p>
+                {% endif %}
+                
+                {% if v2.memo.questions_or_unknowns and v2.memo.questions_or_unknowns|length > 0 %}
+                <div class="unknowns">
+                    <h4>⚠️ Remaining Unknowns</h4>
+                    <ul>
+                        {% for unknown in v2.memo.questions_or_unknowns %}
+                        <li>{{ unknown }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <p style="color: #10b981; font-weight: 600; margin-top: 10px;">✓ All unknowns resolved</p>
+                {% endif %}
+                
+                <p><strong>Downloads:</strong></p>
+                <a href="/download/{{ account.account_id }}/v2/account_memo.json" class="download-btn">📄 Memo JSON</a>
+                <a href="/download/{{ account.account_id }}/v2/agent_spec.json" class="download-btn">🤖 Agent Spec JSON</a>
+                <a href="/download/{{ account.account_id }}/v2/changes.json" class="download-btn">📊 Changes JSON</a>
+                <a href="/view_diff/{{ account.account_id }}" class="download-btn" target="_blank">📋 View HTML Report</a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Memo Tab -->
+        <div id="memo" class="tab-content">
+            <div class="version-compare">
+                {% if v1 %}
+                <div class="version-panel">
+                    <h3>Version 1</h3>
+                    <div class="json-viewer">{{ v1.memo|tojson(indent=2) }}</div>
+                </div>
+                {% endif %}
+                
+                {% if v2 %}
+                <div class="version-panel">
+                    <h3>Version 2</h3>
+                    <div class="json-viewer">{{ v2.memo|tojson(indent=2) }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Agent Spec Tab -->
+        <div id="agent" class="tab-content">
+            <div class="version-compare">
+                {% if v1 and v1.spec %}
+                <div class="version-panel">
+                    <h3>Version 1 - System Prompt</h3>
+                    <div class="prompt-viewer">{{ v1.spec.system_prompt }}</div>
+                    
+                    <h3 style="margin-top: 20px;">Full Spec</h3>
+                    <div class="json-viewer">{{ v1.spec|tojson(indent=2) }}</div>
+                </div>
+                {% endif %}
+                
+                {% if v2 and v2.spec %}
+                <div class="version-panel">
+                    <h3>Version 2 - System Prompt</h3>
+                    <div class="prompt-viewer">{{ v2.spec.system_prompt }}</div>
+                    
+                    <h3 style="margin-top: 20px;">Full Spec</h3>
+                    <div class="json-viewer">{{ v2.spec|tojson(indent=2) }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Changes Tab -->
+        {% if v2 and v2.changes %}
+        <div id="changes" class="tab-content">
+            <div class="version-panel">
+                <h3>Summary</h3>
+                <p>{{ v2.changes.summary }}</p>
+                
+                <h3 style="margin-top: 30px;">Detailed Changes</h3>
+                <ul class="changes-list">
+                    {% for field, change_data in v2.changes.changes.items() %}
+                    <li class="change-item">
+                        <h4>
+                            {{ field.replace('_', ' ').title() }}
+                            <span class="change-type {{ change_data.change_type }}">
+                                {{ change_data.change_type }}
+                            </span>
+                        </h4>
+                        
+                        <div class="value-box">
+                            <div class="value-label">Previous (v1):</div>
+                            <pre style="margin: 0;">{{ change_data.previous_value|tojson(indent=2) }}</pre>
+                        </div>
+                        
+                        <div class="value-box">
+                            <div class="value-label">New (v2):</div>
+                            <pre style="margin: 0;">{{ change_data.new_value|tojson(indent=2) }}</pre>
+                        </div>
+                        
+                        <p style="margin-top: 10px; font-style: italic; color: #94a3b8;">
+                            {{ change_data.reason }}
+                        </p>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+    
+    <footer>
+        <p>&copy; 2026 Clara Answers. All rights reserved.</p>
+        <p>AI-Powered Automation Pipeline for Client Onboarding</p>
+    </footer>
+</body>
+</html>

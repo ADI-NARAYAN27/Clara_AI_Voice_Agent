@@ -1,0 +1,93 @@
+ONBOARDING CALL TRANSCRIPT - ABC Fire Protection
+Date: March 4, 2026
+Duration: 25 minutes
+Account ID: ABC001
+
+[ONBOARDING SPECIALIST]: Hi John! Thanks for joining the onboarding call for Clara. I have your demo call notes here. Today we'll nail down all the specific details to get Clara configured perfectly for ABC Fire Protection.
+
+[CLIENT - John]: Great, let's do it.
+
+[SPECIALIST]: First, let me confirm your business information. Company name is ABC Fire Protection, correct?
+
+[CLIENT]: Correct.
+
+[SPECIALIST]: And your exact business hours?
+
+[CLIENT]: We're open Monday through Friday, 8:00 AM to 5:00 PM Central Time. Closed on weekends and major holidays.
+
+[SPECIALIST]: Perfect. And your office address for Clara to reference?
+
+[CLIENT]: It's 123 Main Street, Suite 200, Chicago, Illinois 60601.
+
+[SPECIALIST]: Got it. Now let's talk about your services. I have fire protection, sprinkler, and alarm systems from the demo call.
+
+[CLIENT]: Yes, that's right. Specifically, we do fire sprinkler installation, inspection, and repair. We also do fire alarm installation and monitoring. And we handle fire extinguisher service and training. We also do backflow testing since it's related to sprinkler systems.
+
+[SPECIALIST]: Excellent, that's helpful detail. Now let's define emergencies clearly. What situations should Clara treat as urgent?
+
+[CLIENT]: Okay, so an emergency is: any active fire or smoke, a water leak from a sprinkler system, a fire alarm that's going off or malfunctioning, loss of fire suppression capability, or if a building inspector red-tagged something. Those need immediate response.
+
+[SPECIALIST]: Crystal clear. And for emergencies, what's the routing protocol?
+
+[CLIENT]: First, try my cell phone. That's 312-555-0101. If I don't answer within two rings, transfer to my lead technician Mike at 312-555-0102. If neither of us answer, she should take their name, phone number, exact location, and the nature of the emergency, and tell them someone will call back within 15 minutes. Then text me and Mike immediately.
+
+[SPECIALIST]: Got it. What about during business hours for non-emergency calls?
+
+[CLIENT]: During business hours, if it's not an emergency, have her transfer to our main office line at 312-555-0100. That goes to our office manager Sarah, who can schedule appointments, answer billing questions, all that stuff. If Sarah's on another call, Clara should take a message with name, phone, and what they need, and let them know Sarah will call back within an hour.
+
+[SPECIALIST]: Perfect. And after hours for non-emergencies?
+
+[CLIENT]: After hours non-emergency, Clara should collect their name, phone number, and briefly what they need. Let them know we'll call them back first thing when we open at 8 AM the next business day. If they call on Friday night, let them know we'll call Monday morning.
+
+[SPECIALIST]: Understood. Any special instructions or things Clara should know?
+
+[CLIENT]: Yeah, a few things. First, we do NOT use voicemail. Everything goes through Clara or gets handled directly. Second, if someone mentions they're calling about a violation or inspection issue, that's high priority even if there's no active emergency - route it like an emergency. Third, if someone's calling back about an existing service call, ask for their name and we can look it up.
+
+[SPECIALIST]: Those are great clarifications. What about seasonal considerations?
+
+[CLIENT]: Good question. In winter, frozen pipes that affect sprinkler systems are emergencies. In our area, that's roughly November through March. Also, before major holidays, we get slammed with calls, so be extra clear about our hours and callback times.
+
+[SPECIALIST]: Makes sense. Is there anything else Clara should know or say?
+
+[CLIENT]: Just make sure she sounds professional but friendly. We're a family business, not some corporate outfit. And always make sure she gets a callback number and confirms it back to them. Can't tell you how many times we've had wrong numbers from our old answering service.
+
+[SPECIALIST]: Absolutely. Clara will always confirm the number. Let me recap everything to make sure I have it right:
+
+Business hours: Monday-Friday, 8 AM to 5 PM Central Time
+Office: 123 Main Street, Suite 200, Chicago, IL 60601
+
+Services: Fire sprinkler installation/inspection/repair, fire alarm installation/monitoring, fire extinguisher service, backflow testing
+
+Emergencies (transfer immediately):
+- Active fire or smoke
+- Sprinkler water leaks
+- Fire alarm going off or malfunction
+- Loss of fire suppression
+- Inspection violations
+- Frozen pipes (Nov-March)
+
+Emergency routing:
+1. Try John: 312-555-0101
+2. Try Mike: 312-555-0102
+3. If no answer: collect details, promise 15-min callback, text both
+
+Business hours non-emergency: Transfer to Sarah at 312-555-0100
+If busy: message with 1-hour callback
+
+After hours non-emergency: Collect info, promise callback when office opens
+
+Special notes:
+- No voicemail usage
+- Inspection issues = high priority
+- Always confirm callback numbers
+- Professional but friendly tone
+
+[CLIENT]: That's perfect. You got everything.
+
+[SPECIALIST]: Great! I'll have Clara configured and ready to go within 24 hours. You'll get a test call from us to make sure everything works correctly. Any questions?
+
+[CLIENT]: Nope, I think we're good. Looking forward to getting this going.
+
+[SPECIALIST]: Excellent. Talk soon, John!
+
+END TRANSCRIPT

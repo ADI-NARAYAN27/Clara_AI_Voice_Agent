@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload transcripts to generate AI agent specifications">
+    <meta name="author" content="Clara Answers">
+    <title>Upload Transcript - Clara Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(20, 184, 166, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.15), 
+                        0 1px 0 rgba(6, 182, 212, 0.1) inset;
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-link {
+            color: #06b6d4;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+            transform: translateX(-4px);
+            color: #14b8a6;
+        }
+        
+        .upload-card {
+            background: rgba(26, 31, 46, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(6, 182, 212, 0.1) inset;
+            border: 1px solid rgba(45, 55, 72, 0.6);
+        }
+        
+        .form-group {
+            margin-bottom: 28px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #06b6d4;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+        
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(45, 55, 72, 0.6);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(15, 20, 25, 0.6);
+            color: #e2e8f0;
+            font-family: inherit;
+        }
+        
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15),
+                        0 4px 12px rgba(6, 182, 212, 0.2);
+            background: rgba(15, 20, 25, 0.8);
+        }
+        
+        .file-upload {
+            border: 3px dashed rgba(6, 182, 212, 0.3);
+            border-radius: 16px;
+            padding: 50px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(15, 20, 25, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .file-upload::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .file-upload:hover {
+            border-color: #06b6d4;
+            background: rgba(6, 182, 212, 0.05);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.2),
+                        0 0 0 1px rgba(6, 182, 212, 0.1) inset;
+            transform: translateY(-2px);
+        }
+        
+        .file-upload:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .file-upload.active {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.1);
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.3),
+                        0 0 0 1px rgba(20, 184, 166, 0.2) inset;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: #0a0e1a;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.4),
+                        0 0 0 1px rgba(6, 182, 212, 0.2) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.6),
+                        0 0 0 1px rgba(6, 182, 212, 0.3) inset,
+                        0 0 50px rgba(6, 182, 212, 0.2);
+            transform: translateY(-2px) scale(1.01);
+        }
+        
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .btn:disabled {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .alert {
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border-left: 4px solid #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .alert-error {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fb923c;
+            border-left: 4px solid #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            box-shadow: 0 4px 12px rgba(251, 146, 60, 0.15);
+        }
+        
+        .alert-info {
+            background: rgba(6, 182, 212, 0.15);
+            color: #06b6d4;
+            border-left: 4px solid #06b6d4;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+        }
+        
+        .alert strong {
+            font-weight: 700;
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(6, 182, 212, 0.2);
+            background: rgba(26, 31, 46, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        footer p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        footer a {
+            color: #06b6d4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #14b8a6;
+        }
+        
+        #status {
+            display: none;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <h1>📤 Upload Transcript</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="upload-card">
+            <div id="status"></div>
+            
+            <div class="alert alert-info">
+                <strong>💡 Workflow:</strong><br>
+                1. Upload <strong>Demo Call</strong> transcript first to create v1<br>
+                2. Upload <strong>Onboarding Call</strong> transcript to update to v2
+            </div>
+            
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Transcript Type *</label>
+                    <select name="transcript_type" id="transcriptType" required>
+                        <option value="demo">Demo Call (creates v1)</option>
+                        <option value="onboarding">Onboarding Call (updates to v2)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Account ID *</label>
+                    <input type="text" name="account_id" id="accountId" required 
+                           placeholder="e.g., ABC001, FIRE123">
+                    <div class="help-text">Unique identifier for this account</div>
+                </div>
+                
+                <div class="form-group" id="companyNameGroup">
+                    <label>Company Name *</label>
+                    <input type="text" name="company_name" id="companyName" 
+                           placeholder="e.g., ABC Fire Protection">
+                    <div class="help-text">Required for demo calls only</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Transcript File *</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <p style="color: #06b6d4; font-weight: 700; font-size: 18px; margin-bottom: 8px; position: relative; z-index: 1;">📁 Click to select file or drag and drop</p>
+                        <p style="font-size: 14px; color: #94a3b8; margin-top: 10px; position: relative; z-index: 1;">
+                            Supports: .txt, .docx, .pdf (Max 16MB)
+                        </p>
+                    </div>
+                    <input type="file" name="transcript" id="fileInput" 
+                           accept=".txt,.docx,.pdf" required>
+                    <div id="fileName" style="margin-top: 12px; color: #14b8a6; font-weight: 700; font-size: 15px;"></div>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    Process Transcript
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('uploadForm');
+        const fileInput = document.getElementById('fileInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileName = document.getElementById('fileName');
+        const transcriptType = document.getElementById('transcriptType');
+        const companyNameGroup = document.getElementById('companyNameGroup');
+        const companyName = document.getElementById('companyName');
+        const submitBtn = document.getElementById('submitBtn');
+        const status = document.getElementById('status');
+        
+        // File upload handling
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = '✓ ' + e.target.files[0].name;
+                fileName.style.color = '#14b8a6';
+                fileName.style.fontWeight = '700';
+            }
+        });
+        
+        // Drag and drop
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('active');
+        });
+        
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('active');
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('active');
+            
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                fileName.textContent = '✓ ' + e.dataTransfer.files[0].name;
+                fileName.style.color = '#14b8a6';
+                fileName.style.fontWeight = '700';
+            }
+        });
+        
+        // Toggle company name requirement
+        transcriptType.addEventListener('change', () => {
+            if (transcriptType.value === 'demo') {
+                companyName.required = true;
+                companyNameGroup.style.display = 'block';
+            } else {
+                companyName.required = false;
+                companyNameGroup.style.display = 'none';
+            }
+        });
+        
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+            status.style.display = 'block';
+            status.className = 'alert alert-info';
+            status.textContent = 'Processing transcript, please wait...';
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    status.className = 'alert alert-success';
+                    status.textContent = '✓ ' + result.message;
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = result.redirect;
+                    }, 2000);
+                } else {
+                    status.className = 'alert alert-error';
+                    status.textContent = '✗ Error: ' + (result.error || result.message || 'Unknown error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Process Transcript';
+                }
+            } catch (error) {
+                status.className = 'alert alert-error';
+                status.textContent = '✗ Error: ' + error.message;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Process Transcript';
+            }
+        });
+    </script>
+    
+    <footer>
+        <p>&copy; 2026 Clara Answers. All rights reserved.</p>
+        <p>AI-Powered Automation Pipeline for Client Onboarding</p>
+    </footer>
+</body>
+</html>

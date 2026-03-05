@@ -1,0 +1,45 @@
+DEMO CALL TRANSCRIPT - Comfort First HVAC
+Date: March 2, 2026
+Duration: 10 minutes
+
+[SALES REP]: Thanks for your interest in Clara! Tell me about Comfort First HVAC.
+
+[CLIENT - Maria, Owner]: We're a heating and cooling company serving the greater Phoenix area. Been in business about 8 years. We do residential and commercial HVAC - installation, repair, maintenance, the whole nine yards.
+
+[SALES REP]: Awesome. What's the biggest challenge with your current phone system?
+
+[CLIENT]: We're missing calls constantly. Especially in summer when AC units are failing left and right. When it's 115 degrees outside and someone's AC is out, they need help NOW. They won't wait for voicemail. They just call the next company.
+
+[SALES REP]: I hear that all the time from HVAC companies. What would success look like for you with Clara?
+
+[CLIENT]: I need her to answer every call, figure out if it's an emergency or routine, and get them help fast. During business hours, transfer to whoever's available. After hours, if it's an emergency - like no AC in Arizona summer or no heat in the rare cold spell - get that call to our on-call tech immediately.
+
+[SALES REP]: Makes sense. What are your business hours?
+
+[CLIENT]: Monday through Saturday, 7 AM to 6 PM. We're closed Sundays. Arizona time - we don't do daylight saving, so we're Mountain Standard year-round.
+
+[SALES REP]: Got it. And what counts as an emergency for HVAC?
+
+[CLIENT]: In summer, no AC is definitely an emergency, especially for elderly people or families with babies. In winter, no heat is an emergency. Gas leaks are always emergencies. Strange smells, sparking, or smoking from units - all emergencies.
+
+[SALES REP]: Those are clear criteria. What about regular service calls?
+
+[CLIENT]: For routine stuff like maintenance appointments, filter changes, estimates for new systems - those can wait. Clara can take their info and we'll call them back during business hours.
+
+[SALES REP]: Perfect. Where are you located?
+
+[CLIENT]: Our main office is in Scottsdale, but we service all over the metro area - Phoenix, Tempe, Mesa, Chandler, you name it.
+
+[SALES REP]: Do you have any systems Clara needs to integrate with?
+
+[CLIENT]: Not really. We use ServiceTitan for scheduling and invoicing, but for calls, we just need her to handle them and transfer when needed. We can enter the details into ServiceTitan ourselves.
+
+[SALES REP]: That works perfectly. So Clara will screen calls, identify emergencies, and route accordingly. We'll get all the specific phone numbers and details in your onboarding call.
+
+[CLIENT]: Sounds good. When it's 110 degrees out and people are desperate, I need those calls answered. Every missed call is lost revenue.
+
+[SALES REP]: Absolutely. Clara is perfect for high-volume seasons. Let's get you scheduled for onboarding this week.
+
+[CLIENT]: Great, thanks!
+
+END TRANSCRIPT

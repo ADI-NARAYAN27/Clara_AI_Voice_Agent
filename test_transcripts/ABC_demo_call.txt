@@ -1,0 +1,45 @@
+DEMO CALL TRANSCRIPT - ABC Fire Protection
+Date: March 1, 2026
+Duration: 12 minutes
+
+[SALES REP]: Thanks for taking the time to chat with me today about Clara. Can you tell me a bit about your business?
+
+[CLIENT - John, Owner]: Sure! We're ABC Fire Protection. We've been in business for about 20 years here in Chicago. We handle fire protection systems, sprinkler installations and repairs, and fire alarm services.
+
+[SALES REP]: Great! And what are your current pain points with phone handling?
+
+[CLIENT]: Oh man, where do I start? We miss a lot of calls, especially after hours. Our technicians are out in the field all day, and I can't always answer the phone. When someone has a fire alarm going off or a sprinkler leak, they need immediate help, not voicemail.
+
+[SALES REP]: I totally understand. So what would you want Clara to do when someone calls?
+
+[CLIENT]: Well, during business hours - we're open Monday through Friday, 8 to 5 - I'd want her to answer professionally, get their name and number, understand what they need, and either transfer them to me or one of my techs if we're available. If we're with another customer, she should take a detailed message.
+
+[SALES REP]: Makes sense. And what about emergencies?
+
+[CLIENT]: Emergencies are the big one. If it's a fire, active water leak, or a fire alarm malfunction, that needs immediate attention. I need her to transfer those calls to my cell right away. If I don't answer, try my lead technician, Mike.
+
+[SALES REP]: Got it. And after hours?
+
+[CLIENT]: After hours, she should still check if it's an emergency. If it is, same thing - try to get them to me or Mike immediately. If it's not an emergency, like someone wants to schedule a routine inspection, she can take their info and let them know we'll call back first thing in the morning.
+
+[SALES REP]: Perfect. Do you have specific phone numbers for transfers?
+
+[CLIENT]: Yeah, my cell is... actually, let me give you those in the onboarding call. I want to make sure we get all those details right.
+
+[SALES REP]: No problem. What about your office location?
+
+[CLIENT]: We're at 123 Main Street, downtown Chicago. That's where our office and warehouse are.
+
+[SALES REP]: Excellent. So just to recap - you need Clara to handle calls during business hours Monday through Friday 8 to 5, screen for emergencies like fires or water leaks, transfer those immediately, and collect information for non-emergencies. Sound right?
+
+[CLIENT]: Exactly! And I really need this to work well. We've tried other services before and they were terrible. The last one kept putting emergency calls through to voicemail.
+
+[SALES REP]: Clara won't do that. She's specifically designed for service businesses like yours. We'll get all the details dialed in during onboarding, and you can always adjust things as you go.
+
+[CLIENT]: Sounds good. When can we get started?
+
+[SALES REP]: I'll schedule your onboarding call for later this week. We'll nail down all the specifics - transfer numbers, exact emergency protocols, all of it.
+
+[CLIENT]: Perfect. Looking forward to it.
+
+END TRANSCRIPT
